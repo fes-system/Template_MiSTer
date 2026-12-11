@@ -1,0 +1,35 @@
+{
+  "expression": "GPL-2.0-or-later",
+  "files": [
+    {
+      "basis": "header",
+      "copyright": [],
+      "license": "GPL-2.0-or-later",
+      "path": "Template.sv"
+    },
+    {
+      "basis": "repository: LICENSE",
+      "copyright": [],
+      "license": "GPL-2.0-or-later",
+      "path": "rtl/cos.sv"
+    },
+    {
+      "basis": "repository: LICENSE",
+      "copyright": [],
+      "license": "GPL-2.0-or-later",
+      "path": "rtl/lfsr.v"
+    },
+    {
+      "basis": "repository: LICENSE",
+      "copyright": [],
+      "license": "GPL-2.0-or-later",
+      "path": "rtl/mycore.v"
+    }
+  ],
+  "format": 1,
+  "problems": [],
+  "project": "Template",
+  "root_licence_files": [
+    "LICENSE"
+  ]
+}

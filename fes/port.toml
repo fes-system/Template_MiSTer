@@ -1,0 +1,26 @@
+# FES port metadata (ADR 0011). Read by the FES farm at the commit pinned in
+# fes-system/fes config/ports.toml. Fill every "todo", then rerun the licence scan.
+version = 1
+core_id = "mister.template"
+project = "Template"
+system = "mister-template"  # FES system id, shared with native cores of the same machine
+family_id = "mister-template"
+label = "Template"
+description = "MiSTer core template: a test-pattern core that exercises the shell's video, OSD and file paths."
+core_class = "utility"       # computer | console | handheld | arcade | utility
+standing = "diagnostic"
+upstream_repo = "https://github.com/MiSTer-devel/Template_MiSTer"
+mirror_branch = "master"
+credits = ["Sorgelig and the MiSTer-devel contributors"]               # upstream authors, one short line each
+interfaces = [{ id = "fes.mister-shell", major = 1, minor = 0 }]
+
+[media_profile]
+extensions = [".bin"]
+requires_media = false
+supports_saves = false
+
+[presentation]
+family_label = "Template"
+
+[licence]
+default = "GPL-2.0-or-later"  # applies only to files without a header
