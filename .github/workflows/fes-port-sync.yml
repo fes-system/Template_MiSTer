@@ -10,7 +10,7 @@ permissions:
   pull-requests: write
 jobs:
   sync:
-    uses: fes-system/fes/.github/workflows/port-sync.yml@port-workflows-v1
+    uses: fes-system/fes/.github/workflows/port-sync.yml@port-workflows-v2
     with:
       upstream_repo: https://github.com/MiSTer-devel/Template_MiSTer
       mirror_branch: master
