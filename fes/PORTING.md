@@ -37,10 +37,10 @@ integer Agilex 5 IOPLL on the board's 50 MHz:
 
 All outputs of one IOPLL come off the same VCO, so their ratios stay exact.
 The error `plan` shows is a common scaling of all of them: the core runs that
-many ppm fast or slow. NES is 136 ppm slow (NTSC) or 361 ppm fast (PAL), at
-most 1.3 s in an hour.
+many ppm fast or slow. NES is right on in NTSC and 76 ppm slow in PAL, 0.3 s in
+an hour.
 
-The shell refuses a port whose clocks are more than 400 ppm off. If yours
+The shell refuses a port whose clocks are more than 200 ppm off. If yours
 hits that, report it in fes rather than retuning the core. The fix belongs in
 the shell's solver, where every later core gets it.
 
