@@ -26,23 +26,35 @@ problem.
 Keep the core's clocks in its one `pll` (`rtl/pll.v` plus one
 `rtl/pll/*_0002.v`), fed by `CLK_50M`, as upstream has them. Don't add PLLs
 of your own or change the core's frequencies to suit the DE25. The shell
-reads the core's `altera_pll` settings and builds Agilex 5 IOPLLs for them,
-picking the closest arrangement automatically:
+reads the core's `altera_pll` settings and makes all its clocks with one
+integer Agilex 5 IOPLL on the board's 50 MHz:
 
-- one integer IOPLL, when it comes within 50 ppm;
-- two cascaded IOPLLs, or one HVIO IOPLL whose divider alternates between
-  C and C+1, for a fixed clock it cannot hit directly;
-- for a core that retunes its PLL at run time (`pll_cfg`, as NES does
-  between NTSC and PAL): one HVIO IOPLL the shell retunes, fed by a fixed
-  first IOPLL when that brings every setting closer.
+- a plain one, when the core never retunes it;
+- an HVIO one that the shell retunes, when the core does (`pll_cfg`, as NES
+  does between NTSC and PAL), with counters of its own for every setting;
+- an HVIO one whose divider alternates between C and C+1, for a PLL with a
+  single output that is too far off otherwise.
 
 All outputs of one IOPLL come off the same VCO, so their ratios stay exact.
 The error `plan` shows is a common scaling of all of them: the core runs that
-many ppm fast or slow. NES lands at +24.5 ppm (NTSC) and +14.1 ppm (PAL).
+many ppm fast or slow. NES is 136 ppm slow (NTSC) or 361 ppm fast (PAL), at
+most 1.3 s in an hour.
 
-The shell refuses a port whose clocks it can only reach within more than
-200 ppm. If yours hits that, report it in fes rather than retuning the core.
-The fix belongs in the shell's solver, where every later core gets it.
+The shell refuses a port whose clocks are more than 400 ppm off. If yours
+hits that, report it in fes rather than retuning the core. The fix belongs in
+the shell's solver, where every later core gets it.
+
+Two things look right in simulation and in timing, and fail on the DE25:
+
+- **One PLL behind another.** The second one can report a lock while its
+  outputs stand still, and then the core does not start.
+- **A phase on a PLL that the core retunes.** After a retune all its outputs
+  rise together, while the timing analysis still counts on the phase. The
+  shell refuses such a port. Upstream's phase for `CLK_VIDEO` is for an
+  analogue output, so ask for 0 ps there.
+
+The [PLL rules](https://github.com/fes-system/fes/blob/main/sources/misteross/cores/fes-common/rtl/clock/README.md#pll-rules-for-de25-cores)
+in fes say why, and hold for every DE25 core.
 
 ## A core that retunes its PLL
 
@@ -93,13 +105,3 @@ retune. Use freely redistributable homebrew only (ADR 0011).
   matches nothing, so the constraint never applies and nothing warns you.
 - A query that may match nothing in some builds takes `-nowarn`. An empty
   `get_pins` without it trips signoff check TMC-20026.
-
-## Agilex 5 facts behind the shell's choices
-
-- Quartus cannot cascade any IOPLL into an HVIO IOPLL (errors 22851, then
-  175005: no HVIO site has CAN_CASCADE). The retune first stage therefore runs
-  at twice the HVIO reference and a fabric register halves it.
-- Compensation moves the core's clocks against the shell's. The first stage
-  uses normal compensation and the HVIO IOPLL direct. That keeps the core's
-  clocks about where one IOPLL on `CLK_50M` would put them, which the shell's
-  crossings are timed for.
