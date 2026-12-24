@@ -86,6 +86,7 @@ localparam CONF_STR = {
 	"V,v",`BUILD_DATE 
 };
 
+wire clk_sys;
 wire forced_scandoubler;
 wire   [1:0] buttons;
 wire [127:0] status;
@@ -109,7 +110,6 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 
 ///////////////////////   CLOCKS   ///////////////////////////////
 
-wire clk_sys;
 pll pll
 (
 	.refclk(CLK_50M),
