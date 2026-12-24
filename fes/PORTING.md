@@ -98,8 +98,11 @@ retune. Use freely redistributable homebrew only (ADR 0011).
 - The port's own SDC keeps only `derive_pll_clocks` and
   `derive_clock_uncertainty`. The shell names every crossing it adds.
 - A constraint the core really needs (an SDRAM multicycle, a false path into
-  its own synchroniser) is reviewed in fes as
-  `config/port-sdc/<core_id>.sdc`. It names nodes as `"${base}|emu|..."`.
+  its own synchroniser) goes into `fes/port.sdc` in the fork and is reviewed
+  there. It names nodes as `"${base}|emu|..."`.
+- A register that `fes/port.sdc` looks for by name takes `(* preserve *)` in
+  the RTL. Without it the fitter may keep the register in one build and take
+  it away in the next.
 - In Quartus Pro SDC, write a bus index plainly inside braces:
   `{u_sync|lock_sync[0]}`. An escaped index (`lock_sync\[0\]`) silently
   matches nothing, so the constraint never applies and nothing warns you.
