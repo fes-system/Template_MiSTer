@@ -1,3 +1,11 @@
+**This is the [FES](https://github.com/fes-system/fes) version, for the DE25-Nano.** It builds MiSTer's template core as `mister.template`, from [MiSTer-devel/Template_MiSTer](https://github.com/MiSTer-devel/Template_MiSTer). FES uses it to test its MiSTer shell. It is not a core to play. The work is on the `fes` branch.
+
+What FES changed is in [fes/README.md](fes/README.md). [fes/PORTING.md](fes/PORTING.md) has clock advice for porting a MiSTer core to the DE25, and the [porter guide](https://github.com/fes-system/fes/blob/main/docs/mister-ports.md) has all the steps. A FES port is built with Quartus Pro 26.3, not with the version named below.
+
+The rest of this page is upstream's and describes the MiSTer build.
+
+---
+
 # Template core for MiSTer
 
 ## General description

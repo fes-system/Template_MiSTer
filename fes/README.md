@@ -9,4 +9,5 @@ Porting notes on clocks, for this and later forks: [PORTING.md](PORTING.md).
 
 ## Changes from upstream
 
-- (none yet)
+- `Template.sv` declares `clk_sys` before `hps_io` uses it. Quartus Pro would
+  otherwise make an implicit net of the name.
